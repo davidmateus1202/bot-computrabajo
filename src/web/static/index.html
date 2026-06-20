@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Asistente de Postulaciones</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.31.0/dist/tabler-icons.min.css">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="bg-orbs" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <header class="glass">
+    <div class="brand">
+      <span class="brand-icon"><i class="ti ti-send"></i></span>
+      <h1>Asistente de Postulaciones</h1>
+    </div>
+
+    <div class="control-bot glass-soft">
+      <span id="estado-bot" class="estado-bot"><i class="ti ti-point-filled"></i> …</span>
+      <button id="btn-encender" class="btn-pill on" onclick="encenderBot()">
+        <i class="ti ti-player-play-filled"></i> Encender
+      </button>
+      <button id="btn-apagar" class="btn-pill off" onclick="apagarBot()">
+        <i class="ti ti-player-stop-filled"></i> Apagar
+      </button>
+    </div>
+  </header>
+
+  <div id="resumen" class="resumen"></div>
+
+  <nav class="tabs">
+    <button class="tab activo" data-estado="requiere_manual"><i class="ti ti-clipboard-text"></i> Pendientes</button>
+    <button class="tab" data-estado="aprobada"><i class="ti ti-checks"></i> Aprobadas</button>
+    <button class="tab" data-estado="postulada"><i class="ti ti-mail-fast"></i> Postuladas</button>
+    <button class="tab" data-estado=""><i class="ti ti-stack-2"></i> Todas</button>
+  </nav>
+
+  <main id="lista" class="lista">
+    <p class="vacio">Cargando…</p>
+  </main>
+
+  <!-- Modal de detalle / responder -->
+  <div id="modal" class="modal oculto">
+    <div class="modal-contenido glass">
+      <button class="cerrar" onclick="cerrarModal()"><i class="ti ti-x"></i></button>
+      <div id="modal-cuerpo"></div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

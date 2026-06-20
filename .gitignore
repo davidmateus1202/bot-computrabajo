@@ -1,0 +1,17 @@
+# Secretos
+.env
+
+# Datos y sesiones
+data/*.db
+data/*.sqlite3
+.auth/
+playwright_user_data/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# CV (opcional: descomenta si no quieres versionar tu hoja de vida)
+# *.pdf

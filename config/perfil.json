@@ -1,0 +1,51 @@
+{
+  "candidato": {
+    "nombre": "Juan David Mateus Sosa",
+    "email": "mateusdavid417@gmail.com",
+    "telefono": "3167103847",
+    "ubicacion_actual": "Medellin, Colombia",
+    "ingles": "B1"
+  },
+  "resumen": "Ingeniero de Sistemas Full-Stack con mas de 2 anios de experiencia en produccion. Especializado en Flutter (Dart), Laravel (PHP) y Vue.js. Experiencia en desarrollo backend, integracion de APIs REST, cloud (DigitalOcean), bases de datos (MySQL, PostgreSQL) y control de versiones (Git). Capaz de disenar, desarrollar y desplegar aplicaciones moviles y web escalables.",
+  "skills": [
+    "Flutter", "Dart", "Laravel", "PHP", "Vue.js", "JavaScript",
+    "Python", "React", "Django", "MySQL", "PostgreSQL",
+    "DigitalOcean", "Git", "APIs REST", "Arquitectura MVC"
+  ],
+  "palabras_clave_busqueda": [
+    "desarrollador de software",
+    "desarrollador backend",
+    "desarrollador full stack",
+    "programador",
+    "desarrollador flutter",
+    "desarrollador laravel",
+    "desarrollador php",
+    "desarrollador vue",
+    "desarrollador web",
+    "ingeniero de software",
+    "desarrollador movil"
+  ],
+  "ciudades": [
+    "Bogota",
+    "Medellin",
+    "Bucaramanga",
+    "Villavicencio"
+  ],
+  "preferencias": {
+    "modalidades_aceptadas": ["remoto", "hibrido", "presencial"],
+    "tipo_contrato": ["termino indefinido", "termino fijo", "prestacion de servicios"],
+    "evitar_palabras": [
+      "gastronomico", "chef", "cocina", "food service", "horeca",
+      "comercial", "ventas", "vendedor", "mesero", "barista",
+      "desarrollador de negocio", "desarrollo de negocio",
+      "desarrollador inmobiliario", "desarrollador comercial",
+      "asesor", "call center", "domiciliario", "pasantia no remunerada",
+      "ventas puerta a puerta"
+    ],
+    "senales_tecnicas": [
+      "software", "programa", "programacion", "developer", "backend",
+      "frontend", "fullstack", "full stack", "api", "codigo", "code",
+      "desarrollo de software", "aplicacion movil", "pagina web", "sitio web"
+    ]
+  }
+}
