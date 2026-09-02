@@ -7,3 +7,8 @@ python-dotenv==1.0.1
 fastapi==0.115.6
 uvicorn[standard]==0.34.0
 pydantic==2.10.4
+
+# Base de datos compartida (MySQL) y sesiones de login del panel
+pymysql==1.1.1
+cryptography==42.0.8
+itsdangerous==2.2.0

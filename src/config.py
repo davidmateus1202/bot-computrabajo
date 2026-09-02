@@ -1,6 +1,7 @@
 """Carga de configuracion: variables de entorno (.env) y perfil del candidato."""
 import json
 import os
+import secrets
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -28,10 +29,23 @@ SCORE_MINIMO = int(os.getenv("SCORE_MINIMO", "70"))
 MAX_POSTULACIONES_POR_RUN = int(os.getenv("MAX_POSTULACIONES_POR_RUN", "10"))
 REQUIERE_APROBACION = _bool(os.getenv("REQUIERE_APROBACION"), True)
 
+# --- Base de datos (MySQL, compartida entre el panel del servidor y el bot de la PC) ---
+DB_HOST = os.getenv("DB_HOST", "127.0.0.1")
+DB_PORT = int(os.getenv("DB_PORT", "3306"))
+DB_USER = os.getenv("DB_USER", "bot_computrabajo")
+DB_PASSWORD = os.getenv("DB_PASSWORD", "")
+DB_NAME = os.getenv("DB_NAME", "bot_computrabajo")
+
+# --- Login del panel web ---
+PANEL_USER = os.getenv("PANEL_USER", "admin")
+PANEL_PASSWORD = os.getenv("PANEL_PASSWORD", "")
+# Clave para firmar la cookie de sesion. Si falta, se genera una efimera
+# (las sesiones se invalidan en cada reinicio del servicio).
+SECRET_KEY = os.getenv("SECRET_KEY") or secrets.token_hex(32)
+
 # --- Rutas ---
 DIR_DATA = RAIZ / "data"
 DIR_DATA.mkdir(exist_ok=True)
-RUTA_DB = DIR_DATA / "postulaciones.db"
 # Carpeta donde Playwright guarda la sesion del navegador (login persistente)
 DIR_SESION_NAVEGADOR = RAIZ / "playwright_user_data"
 

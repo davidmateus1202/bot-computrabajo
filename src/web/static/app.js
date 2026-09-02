@@ -1,15 +1,22 @@
 // SPA minima: lista ofertas por estado, permite responder preguntas / aprobar / descartar.
 let estadoActual = "requiere_manual";
 
+// fetch con manejo de sesion: si el backend responde 401, vuelve al login.
+async function fetchAuth(url, opciones) {
+  const r = await fetch(url, opciones);
+  if (r.status === 401) { window.location.href = "/login"; throw new Error("401"); }
+  return r;
+}
+
 const api = {
-  async resumen() { return (await fetch("/api/resumen")).json(); },
+  async resumen() { return (await fetchAuth("/api/resumen")).json(); },
   async ofertas(estado) {
     const q = estado ? `?estado=${encodeURIComponent(estado)}` : "";
-    return (await fetch(`/api/ofertas${q}`)).json();
+    return (await fetchAuth(`/api/ofertas${q}`)).json();
   },
-  async oferta(clave) { return (await fetch(`/api/ofertas/${encodeURIComponent(clave)}`)).json(); },
+  async oferta(clave) { return (await fetchAuth(`/api/ofertas/${encodeURIComponent(clave)}`)).json(); },
   async accion(clave, accion, body) {
-    const r = await fetch(`/api/ofertas/${encodeURIComponent(clave)}/${accion}`, {
+    const r = await fetchAuth(`/api/ofertas/${encodeURIComponent(clave)}/${accion}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: body ? JSON.stringify(body) : undefined,
@@ -18,6 +25,11 @@ const api = {
     return r.json();
   },
 };
+
+async function cerrarSesion() {
+  await fetch("/api/logout", { method: "POST" });
+  window.location.href = "/login";
+}
 
 function claseScore(s) { return s >= 80 ? "alto" : s >= 60 ? "medio" : "bajo"; }
 function esc(t) { return (t ?? "").toString().replace(/[<>&]/g, c => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;" }[c])); }
@@ -130,7 +142,7 @@ async function refrescar() { await Promise.all([cargarResumen(), cargarLista()])
 // ---------------- Control ON/OFF del bot ----------------
 async function estadoBot() {
   try {
-    const r = await (await fetch("/api/sistema/estado")).json();
+    const r = await (await fetchAuth("/api/sistema/estado")).json();
     const span = document.getElementById("estado-bot");
     const on = !!r.corriendo;
     span.innerHTML = `<i class="ti ti-point-filled"></i> ` +
@@ -142,13 +154,13 @@ async function estadoBot() {
 }
 
 async function encenderBot() {
-  await fetch("/api/sistema/encender", { method: "POST" });
+  await fetchAuth("/api/sistema/encender", { method: "POST" });
   toast("Encendiendo el bot…");
   setTimeout(estadoBot, 1500);
 }
 
 async function apagarBot() {
-  await fetch("/api/sistema/apagar", { method: "POST" });
+  await fetchAuth("/api/sistema/apagar", { method: "POST" });
   toast("Apagando el bot…");
   setTimeout(estadoBot, 1000);
 }

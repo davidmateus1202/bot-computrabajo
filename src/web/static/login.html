@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acceso · Asistente de Postulaciones</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.31.0/dist/tabler-icons.min.css">
+  <link rel="stylesheet" href="/static/styles.css">
+  <style>
+    .login-wrap { min-height: 100dvh; display: grid; place-items: center; padding: 1.2rem; }
+    .login-card {
+      width: min(400px, 100%); border-radius: var(--radius); padding: 2.2rem 2rem 2rem;
+      display: flex; flex-direction: column; gap: 1.1rem; text-align: center;
+    }
+    .login-brand { display: flex; flex-direction: column; align-items: center; gap: .8rem; }
+    .login-brand .brand-icon { width: 56px; height: 56px; border-radius: 16px; font-size: 1.7rem; }
+    .login-brand h1 { margin: 0; font-size: 1.35rem; font-weight: 680; letter-spacing: -.02em; }
+    .login-brand p { margin: 0; color: var(--muted); font-size: .9rem; }
+    .login-form { display: flex; flex-direction: column; gap: .85rem; margin-top: .4rem; text-align: left; }
+    .field {
+      display: flex; align-items: center; gap: .6rem; padding: .8rem 1rem; border-radius: 14px;
+      background: rgba(255,255,255,.6); border: 1px solid rgba(120,120,128,.22);
+      transition: border-color .15s, box-shadow .15s, background .15s;
+    }
+    .field:focus-within { border-color: transparent; box-shadow: 0 0 0 2px var(--acc); background: rgba(255,255,255,.85); }
+    .field .ti { font-size: 1.15rem; color: var(--muted); }
+    .field input {
+      flex: 1; border: 0; background: transparent; font: inherit; color: var(--txt);
+      font-size: .95rem; outline: none; padding: 0;
+    }
+    .field input::placeholder { color: #a1a1a6; }
+    .btn-login {
+      display: inline-flex; align-items: center; justify-content: center; gap: .45rem;
+      border: 0; cursor: pointer; padding: .85rem 1rem; border-radius: 14px; margin-top: .3rem;
+      font-size: .95rem; font-weight: 650; color: #fff;
+      background: linear-gradient(135deg, var(--acc), var(--acc-2));
+      box-shadow: 0 8px 20px rgba(10,132,255,.32); transition: transform .12s, box-shadow .12s, opacity .12s;
+    }
+    .btn-login:hover { transform: translateY(-1px); box-shadow: 0 12px 26px rgba(10,132,255,.4); }
+    .btn-login:disabled { opacity: .6; cursor: progress; transform: none; }
+    .login-error {
+      display: none; align-items: center; gap: .45rem; justify-content: center;
+      color: var(--bad); font-size: .85rem; font-weight: 600;
+      background: rgba(255,59,48,.1); padding: .55rem .8rem; border-radius: 12px;
+    }
+    .login-error.show { display: flex; }
+    .login-foot { color: var(--muted); font-size: .78rem; display: inline-flex; align-items: center; gap: .3rem; justify-content: center; }
+  </style>
+</head>
+<body>
+  <div class="bg-orbs" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <div class="login-wrap">
+    <div class="login-card glass">
+      <div class="login-brand">
+        <span class="brand-icon"><i class="ti ti-send"></i></span>
+        <h1>Asistente de Postulaciones</h1>
+        <p>Inicia sesión para acceder al panel</p>
+      </div>
+
+      <form class="login-form" id="form-login" autocomplete="on">
+        <div class="field">
+          <i class="ti ti-user"></i>
+          <input type="text" id="usuario" name="usuario" placeholder="Usuario" autocomplete="username" required autofocus>
+        </div>
+        <div class="field">
+          <i class="ti ti-lock"></i>
+          <input type="password" id="password" name="password" placeholder="Contraseña" autocomplete="current-password" required>
+        </div>
+
+        <div class="login-error" id="error"><i class="ti ti-alert-circle"></i> <span></span></div>
+
+        <button type="submit" class="btn-login" id="btn">
+          <i class="ti ti-login-2"></i> Entrar
+        </button>
+      </form>
+
+      <span class="login-foot"><i class="ti ti-shield-lock"></i> Conexión cifrada</span>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById("form-login");
+    const btn = document.getElementById("btn");
+    const errBox = document.getElementById("error");
+
+    function mostrarError(msg) {
+      errBox.querySelector("span").textContent = msg;
+      errBox.classList.add("show");
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      errBox.classList.remove("show");
+      btn.disabled = true;
+      const original = btn.innerHTML;
+      btn.innerHTML = '<i class="ti ti-loader-2"></i> Entrando…';
+      try {
+        const r = await fetch("/api/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            usuario: document.getElementById("usuario").value,
+            password: document.getElementById("password").value,
+          }),
+        });
+        if (r.ok) {
+          window.location.href = "/";
+          return;
+        }
+        const data = await r.json().catch(() => ({}));
+        mostrarError(data.detail || "Usuario o contraseña incorrectos");
+      } catch (_) {
+        mostrarError("No se pudo conectar. Intenta de nuevo.");
+      }
+      btn.disabled = false;
+      btn.innerHTML = original;
+    });
+  </script>
+</body>
+</html>
